@@ -36,6 +36,7 @@ db_password = ${DB_PASSWORD}
 log_level = ${LOG_LEVEL}
 admin_passwd = ${ODOO_ADMIN_PASSWD}
 proxy_mode = True
+server_wide_modules = base,web,bobocorp_branding
 ; HTTP
 http_interface = ${HOST}
 http_port = ${PORT}
@@ -45,8 +46,6 @@ limit_time_cpu = ${LIMIT_TIME_CPU}
 limit_time_real = ${LIMIT_TIME_REAL}
 limit_memory_soft = ${LIMIT_MEMORY_SOFT}
 limit_memory_hard = ${LIMIT_MEMORY_HARD}
-; Longpolling
-longpolling_port = 8072
 EOF
 fi
 
