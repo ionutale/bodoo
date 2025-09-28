@@ -16,11 +16,11 @@ services:
       timeout: 5s
       retries: 20
 
-  odoo:
+  bobocorp:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    container_name: bodoo-web
+    container_name: bobocorp-web
     depends_on:
       db:
         condition: service_healthy
@@ -45,13 +45,13 @@ services:
       DATA_DIR: ${DATA_DIR:-/var/lib/odoo}
     volumes:
       - ..:/workspace:delegated
-      - odoo_data:/var/lib/odoo
-      - ./odoo.conf:/etc/odoo/odoo.conf
+      - bobocorp_data:/var/lib/odoo
+      - ./bobocorp.conf:/etc/bobocorp/bobocorp.conf
     ports:
       - "8069:8069"
       - "8072:8072"
-    command: ["python", "./odoo-bin", "-c", "/etc/odoo/odoo.conf"]
+    command: ["python", "./odoo-bin", "-c", "/etc/bobocorp/bobocorp.conf"]
 
 volumes:
   db_data:
-  odoo_data:
+  bobocorp_data:

@@ -1,6 +1,6 @@
 # Run this repo locally with Docker
 
-This project is Odoo 19.0. A ready-to-use Docker Compose stack is provided for local development.
+This project is Odoo 19.0 (rebranded as Bobocorp in the Docker stack). A ready-to-use Docker Compose stack is provided for local development.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ docker compose up --build
 ## Services
 
 - db: PostgreSQL 15 (exposed on 5432)
-- odoo: Odoo 19 running your workspace code (exposed on 8069, longpolling on 8072)
+- bobocorp: Odoo 19 running your workspace code (exposed on 8069, longpolling on 8072)
 
 ## Default credentials
 
@@ -35,7 +35,7 @@ These can be overridden via a `.env` file placed next to `docker-compose.yml`.
 
 - Code is bind-mounted from the repository root into `/workspace` inside the container. Any local edits are reflected immediately.
 - Add custom addons in `addons/` and include them in `addons_path` (already set to `/workspace/addons`).
-- Logs appear in the odoo container output. Adjust `LOG_LEVEL` in `.env`.
+- Logs appear in the bobocorp container output. Adjust `LOG_LEVEL` in `.env`.
 
 ## Common overrides (.env)
 
@@ -57,25 +57,25 @@ LOG_LEVEL=debug
 
 ```bash
 cd docker
-docker compose build --no-cache odoo
+docker compose build --no-cache bobocorp
 ```
 
-- Open a shell in the Odoo container:
+- Open a shell in the Bobocorp container:
 
 ```bash
 cd docker
-docker compose exec odoo bash
+docker compose exec bobocorp bash
 ```
 
 - Run Odoo CLI help:
 
 ```bash
 cd docker
-docker compose exec odoo python ./odoo-bin --help
+docker compose exec bobocorp python ./odoo-bin --help
 ```
 
 ## Notes
 
 - Python version is 3.12 as supported by this repo (see `odoo/release.py`).
 - Postgres minimum required is 13; we use 15 by default.
-- If you need external Python packages, add them to `requirements.txt` and rebuild the `odoo` image.
+- If you need external Python packages, add them to `requirements.txt` and rebuild the `bobocorp` image.

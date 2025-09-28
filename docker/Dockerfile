@@ -39,12 +39,12 @@ RUN pip install --upgrade pip setuptools wheel \
     && pip install -r requirements.txt
 
 # Create directories for data and config
-RUN mkdir -p /var/lib/odoo /etc/odoo
+RUN mkdir -p /var/lib/odoo /etc/bobocorp
 VOLUME ["/var/lib/odoo"]
 
 # Copy entrypoint and default config
 COPY docker/entrypoint.sh /entrypoint.sh
-COPY docker/odoo.conf /etc/odoo/odoo.conf
+COPY docker/bobocorp.conf /etc/bobocorp/bobocorp.conf
 RUN chmod +x /entrypoint.sh
 
 # Odoo default ports
@@ -54,4 +54,4 @@ EXPOSE 8069 8072
 WORKDIR /workspace
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]
-CMD ["python", "./odoo-bin", "-c", "/etc/odoo/odoo.conf"]
+CMD ["python", "./odoo-bin", "-c", "/etc/bobocorp/bobocorp.conf"]

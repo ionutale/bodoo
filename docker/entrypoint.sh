@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Render config file from environment variables if needed
-CONFIG_FILE=${ODOO_CONFIG:-/etc/odoo/odoo.conf}
+CONFIG_FILE=${ODOO_CONFIG:-/etc/bobocorp/bobocorp.conf}
 DATA_DIR=${DATA_DIR:-/var/lib/odoo}
 ADDONS_PATH=${ADDONS_PATH:-/workspace/addons}
 HOST=${HOST:-0.0.0.0}
