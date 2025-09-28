@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:15
+    container_name: bodoo-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: bodoo-web
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./.env
+    environment:
+      # Fallbacks if .env is missing
+      HOST: ${HOST:-0.0.0.0}
+      PORT: ${PORT:-8069}
+      WORKERS: ${WORKERS:-0}
+      LIMIT_TIME_CPU: ${LIMIT_TIME_CPU:-60}
+      LIMIT_TIME_REAL: ${LIMIT_TIME_REAL:-120}
+      LIMIT_MEMORY_SOFT: ${LIMIT_MEMORY_SOFT:-268435456}
+      LIMIT_MEMORY_HARD: ${LIMIT_MEMORY_HARD:-536870912}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER:-odoo}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      DB_NAME: ${POSTGRES_DB:-postgres}
+      ADDONS_PATH: ${ADDONS_PATH:-/workspace/addons}
+      DATA_DIR: ${DATA_DIR:-/var/lib/odoo}
+    volumes:
+      - ..:/workspace:delegated
+      - odoo_data:/var/lib/odoo
+      - ./odoo.conf:/etc/odoo/odoo.conf
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    command: ["python", "./odoo-bin", "-c", "/etc/odoo/odoo.conf"]
+
+volumes:
+  db_data:
+  odoo_data:
