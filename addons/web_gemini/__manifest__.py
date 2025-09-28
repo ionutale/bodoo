@@ -15,6 +15,8 @@
             "web_gemini/static/src/components/gemini_image_dialog/gemini_image_dialog.scss",
             "web_gemini/static/src/patches/image_field_gemini.xml",
             "web_gemini/static/src/patches/image_field_gemini.js",
+            "web_gemini/static/src/patches/html_editor_file_selector_gemini.xml",
+            "web_gemini/static/src/patches/html_editor_file_selector_gemini.js",
         ],
     },
     "license": "LGPL-3",

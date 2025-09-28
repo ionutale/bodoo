@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <!-- Inject button in the FileSelector control panel -->
+    <t t-extend="html_editor.FileSelectorControlPanel">
+        <t t-jquery=".o_we_file_selector_control_panel .btn-group" t-operation="append">
+            <button type="button"
+                    class="btn btn-secondary o_gemini_generate_button"
+                    t-if="props.accept &amp;&amp; props.accept.includes('image/') &amp;&amp; props.generateWithGemini"
+                    t-on-click="props.generateWithGemini">
+                <i class="fa fa-magic me-1"/>
+                Generate image
+            </button>
+        </t>
+    </t>
+
+    <!-- Pass the callback from FileSelector to control panel -->
+    <t t-extend="html_editor.FileSelector">
+        <t t-jquery="FileSelectorControlPanel" t-operation="attributes">
+            <attribute name="generateWithGemini">() =&gt; this.generateWithGemini &amp;&amp; this.generateWithGemini()</attribute>
+        </t>
+    </t>
+</templates>
