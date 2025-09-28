@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_gemini.GeminiImageDialog" owl="1">
+        <Dialog size="lg">
+            <div class="o_gemini_gen d-flex gap-3">
+                <div class="flex-grow-1">
+                    <label class="form-label">Prompt</label>
+                    <textarea class="form-control" t-model="state.prompt" rows="6" placeholder="Describe the image you want..."/>
+                    <div class="mt-3 d-flex gap-2">
+                        <button class="btn btn-primary" t-on-click.prevent="generate" t-att-disabled="state.isLoading">
+                            <t t-esc="state.isLoading ? 'Generating…' : 'Generate'"/>
+                        </button>
+                        <button class="btn btn-secondary" t-on-click.prevent="props.close">Cancel</button>
+                        <button class="btn btn-success ms-auto" t-att-disabled="!state.b64" t-on-click.prevent="confirm">Use image</button>
+                    </div>
+                </div>
+                <div class="o_gemini_preview">
+                    <t t-if="state.b64">
+                        <img t-att-src="'data:image/png;base64,' + state.b64" class="img img-fluid border rounded"/>
+                    </t>
+                    <t t-if="state.error">
+                        <div class="alert alert-danger mt-2" t-esc="state.error"/>
+                    </t>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+</templates>
